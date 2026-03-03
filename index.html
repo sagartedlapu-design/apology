@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>Forgive Me? | Bunty 🐻</title>
+    <title>Forgive Me? | Bunty 🐻 + email alert</title>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
     <style>
@@ -297,7 +297,7 @@
                         <div class="image-pair">
                             <img src="https://imgs.search.brave.com/8X-VFLbRyAKeyk-AHXh1--BK4Kn5M4zt2zdGkmxSyPw/rs:fit:860:0:0:0/g:ce/aHR0cHM6Ly9tZWRp/YS5pc3RvY2twaG90/by5jb20vaWQvOTYy/OTIwMzI2L3Bob3Rv/L21pbGstYm9pbGlu/Zy1pbi1hLXBvdC5q/cGc_cz02MTJ4NjEy/Jnc9MCZrPTIwJmM9/SjRGQjR6QXFQd0pO/a1kyLVdYeEpOaEUx/d1ZjbEpIakFKOTRM/aFBxOFhpaz0" alt="Milk" class="analogy-img">
                             <span class="plus-sign" style="color: #e76f51;">+</span>
-                            <!-- Replaced broken image with Lemon Emoji -->
+                            <!-- Lemon emoji for Nimakai -->
                             <div class="analogy-img">🍋</div>
                         </div>
                         <p style="font-size: 0.9rem; color: #e76f51; font-weight: 600;">(Paalu + Nimakai)</p>
@@ -337,11 +337,15 @@
             const maxX = box.width - btn.width - (padding * 2);
             const maxY = box.height - btn.height - (padding * 2);
 
+            // Ensure positive max values
+            if (maxX <= 0 || maxY <= 0) return;
+
             let randomX = Math.floor(Math.random() * maxX) + padding;
             let randomY = Math.floor(Math.random() * maxY) + padding;
 
             noBtn.style.left = randomX + 'px';
             noBtn.style.top = randomY + 'px';
+            noBtn.style.transform = 'none'; // remove translateY
         }
 
         function initPosition() {
@@ -359,11 +363,13 @@
         });
 
         yesBtn.addEventListener('click', () => {
+            // --- Celebration & email trigger ---
             mainQuestion.innerHTML = "Thank you Bunty! Best decision ever! ✨🍗💐";
             mainQuestion.style.fontSize = "1.8rem";
             noBtn.style.display = 'none';
             yesBtn.style.transform = 'scale(1.2)';
             
+            // floating emojis
             for(let i=0; i<60; i++) {
                 setTimeout(() => {
                     const emoji = document.createElement('div');
@@ -376,6 +382,13 @@
                     setTimeout(() => emoji.remove(), 3000);
                 }, i * 60);
             }
+
+            // --- Send email notification (opens user's default mail client) ---
+            // This will create a new email to sagartedlapu@gmail.com with subject and body pre-filled.
+            // The user still needs to click send, but it's the closest we can get with static HTML.
+            setTimeout(() => {
+                window.location.href = 'mailto:sagartedlapu@gmail.com?subject=She%20said%20YES!%20%F0%9F%8E%89&body=Great%20news!%20%F0%9F%91%8F%20She%20clicked%20the%20YES%20button%20on%20the%20Forgive%20Me%20page%20for%20Bunty.%20%F0%9F%90%BB%20Let%27s%20celebrate!%20%F0%9F%8E%88';
+            }, 300); // slight delay so emojis start first
         });
 
         window.addEventListener('resize', () => {
