@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Forgive Me? | Bestie</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #e0f2f1 0%, #b2dfdb 100%);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 10px;
+            color: #264653;
+            font-family: 'Poppins', sans-serif;
+            overflow-x: hidden;
+        }
+        
+        .container {
+            max-width: 600px;
+            width: 100%;
+            background-color: rgba(255, 255, 255, 0.95);
+            border-radius: 24px;
+            box-shadow: 0 15px 40px rgba(38, 70, 83, 0.1);
+            overflow: hidden;
+            position: relative;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.6);
+            display: flex;
+            flex-direction: column;
+        }
+        
+        header {
+            background: linear-gradient(90deg, #2a9d8f, #48cae4);
+            color: white;
+            padding: 20px 15px;
+            text-align: center;
+        }
+        
+        h1 {
+            font-family: 'Dancing Script', cursive;
+            font-size: clamp(2rem, 8vw, 3rem);
+            margin-bottom: 5px;
+        }
+
+        .subtitle {
+            font-family: 'Dancing Script', cursive;
+            font-size: clamp(1rem, 4vw, 1.3rem);
+            opacity: 0.9;
+        }
+        
+        .content {
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            overflow-y: auto;
+            max-height: 80vh;
+        }
+        
+        .card {
+            background: rgba(241, 250, 238, 0.8);
+            border-radius: 18px;
+            padding: 15px;
+            border: 1px solid rgba(42, 157, 143, 0.1);
+        }
+
+        h2 {
+            color: #2a9d8f;
+            margin-bottom: 10px;
+            font-family: 'Dancing Script', cursive;
+            font-size: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .friend-items {
+            list-style: none;
+        }
+        
+        .friend-items li {
+            padding: 10px;
+            margin-bottom: 8px;
+            background: white;
+            border-radius: 10px;
+            border-left: 4px solid #48cae4;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 0.9rem;
+        }
+        
+        .friend-items i { color: #2a9d8f; font-size: 1rem; }
+
+        /* Analogy Styles */
+        .quote-section {
+            text-align: center;
+            padding: 15px;
+            background: #fff;
+            border-radius: 15px;
+            border: 1px solid #e0e0e0;
+        }
+
+        .telugu-text {
+            color: #264653;
+            font-weight: 600;
+            margin-bottom: 15px;
+            display: block;
+            line-height: 1.4;
+        }
+
+        .comparison-container {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            margin: 15px 0;
+        }
+
+        .comparison-box {
+            padding: 15px;
+            border-radius: 15px;
+            background: #f8f9fa;
+        }
+
+        .comparison-box.good { border: 2px solid #2a9d8f; }
+        .comparison-box.bad { border: 2px solid #e76f51; }
+
+        .image-pair {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 10px;
+        }
+
+        .analogy-img {
+            width: 80px;
+            height: 80px;
+            object-fit: cover;
+            border-radius: 10px;
+            border: 1px solid #ddd;
+        }
+
+        .plus-sign {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: #2a9d8f;
+        }
+
+        .warning-text {
+            font-size: 2.2rem;
+            font-weight: 900;
+            color: #e76f51;
+            display: block;
+            margin: 10px 0;
+            text-transform: uppercase;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        /* Interaction Section */
+        .question-box {
+            text-align: center;
+            background: #fff;
+            padding: 30px 15px;
+            border-radius: 20px;
+            border: 2px dashed #a8dadc;
+            position: relative;
+            min-height: 240px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .question-text {
+            font-family: 'Dancing Script', cursive;
+            font-size: clamp(1.4rem, 6vw, 1.8rem);
+            color: #264653;
+            margin-bottom: 20px;
+            padding: 0 10px;
+            z-index: 2;
+        }
+
+        .btn-wrap {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            align-items: center;
+            width: 100%;
+            min-height: 100px;
+            position: relative;
+        }
+
+        .btn {
+            padding: 12px 30px;
+            border-radius: 50px;
+            border: none;
+            font-family: 'Poppins', sans-serif;
+            font-weight: 600;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: transform 0.2s, background 0.3s;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
+
+        .yes-btn {
+            background: #2a9d8f;
+            color: white;
+            z-index: 10;
+        }
+
+        .no-btn {
+            background: #6c757d;
+            color: white;
+            position: absolute;
+            transition: all 0.15s ease-out;
+            white-space: nowrap;
+            z-index: 5;
+        }
+
+        .floating-emoji {
+            position: fixed;
+            font-size: 1.5rem;
+            pointer-events: none;
+            z-index: 9999;
+            animation: rise 3s ease-out forwards;
+        }
+
+        @keyframes rise {
+            0% { transform: translateY(0) scale(1); opacity: 1; }
+            100% { transform: translateY(-100vh) scale(2); opacity: 0; }
+        }
+
+        footer {
+            text-align: center;
+            padding: 15px;
+            font-family: 'Dancing Script', cursive;
+            font-size: 1.1rem;
+            color: #2a9d8f;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container" id="container">
+        <header>
+            <h1>Forgive Me?</h1>
+            <p class="subtitle">Bestie, don't stay mad!</p>
+        </header>
+        
+        <div class="content">
+            <div class="card">
+                <h2><i class="fas fa-hand-sparkles"></i> Friendship Upgrades</h2>
+                <ul class="friend-items">
+                    <li><i class="fas fa-leaf"></i> I will buy you a Bouquet 💐</li>
+                    <li><i class="fas fa-utensils"></i> I will buy you Biryani! 🍗🍚</li>
+                    <li><i class="fas fa-star"></i> No more annoying mistakes!</li>
+                </ul>
+            </div>
+
+            <div class="quote-section">
+                <span class="telugu-text">Oka English rani Telugu Kavi friendship kosam em annado telusa?</span>
+                
+                <div class="comparison-container">
+                    <!-- Good Relation: Paalu + Thodu -->
+                    <div class="comparison-box good">
+                        <p style="margin-bottom: 10px;">The relation should be like <b>Pallu and Thodu</b></p>
+                        <div class="image-pair">
+                            <img src="image_6ed83e.png" alt="Milk" class="analogy-img">
+                            <span class="plus-sign">+</span>
+                            <img src="image_6ed7c9.png" alt="Spoon of Curd" class="analogy-img">
+                        </div>
+                        <p style="font-size: 0.9rem; color: #2a9d8f; font-weight: 600;">(Paalu + Thodu)</p>
+                    </div>
+
+                    <span class="warning-text">NOT LIKE</span>
+
+                    <!-- Bad Relation: Paalu + Nimakai -->
+                    <div class="comparison-box bad">
+                        <div class="image-pair">
+                            <img src="image_6ed83e.png" alt="Milk" class="analogy-img">
+                            <span class="plus-sign" style="color: #e76f51;">+</span>
+                            <img src="image_6ed464.png" alt="Lemon" class="analogy-img">
+                        </div>
+                        <p style="font-size: 0.9rem; color: #e76f51; font-weight: 600;">(Paalu + Nimakai)</p>
+                    </div>
+                </div>
+                
+                <p style="font-size: 1rem; margin-top: 15px; font-weight: 600;">
+                    Ardham iythey msg chey... <br> Kakapoyina msg chey! 😂
+                </p>
+            </div>
+
+            <div class="question-box" id="questionBox">
+                <div class="question-text" id="mainQuestion">Can we be cool again? 🥺</div>
+                <div class="btn-wrap" id="btnWrap">
+                    <button class="btn yes-btn" id="yesBtn">YES</button>
+                    <button class="btn no-btn" id="noBtn">NO</button>
+                </div>
+            </div>
+        </div>
+
+        <footer>
+            Best friends forever ✨
+        </footer>
+    </div>
+
+    <script>
+        const noBtn = document.getElementById('noBtn');
+        const yesBtn = document.getElementById('yesBtn');
+        const questionBox = document.getElementById('questionBox');
+        const mainQuestion = document.getElementById('mainQuestion');
+
+        function moveButton() {
+            const box = questionBox.getBoundingClientRect();
+            const btn = noBtn.getBoundingClientRect();
+
+            const padding = 15;
+            const maxX = box.width - btn.width - (padding * 2);
+            const maxY = box.height - btn.height - (padding * 2);
+
+            let randomX = Math.floor(Math.random() * maxX) + padding;
+            let randomY = Math.floor(Math.random() * maxY) + padding;
+
+            noBtn.style.left = randomX + 'px';
+            noBtn.style.top = randomY + 'px';
+        }
+
+        function initPosition() {
+            noBtn.style.left = 'calc(50% + 40px)';
+            noBtn.style.top = '50%';
+            noBtn.style.transform = 'translateY(-50%)';
+        }
+
+        window.addEventListener('load', initPosition);
+
+        noBtn.addEventListener('mouseover', moveButton);
+        noBtn.addEventListener('touchstart', (e) => {
+            e.preventDefault();
+            moveButton();
+        });
+
+        yesBtn.addEventListener('click', () => {
+            mainQuestion.innerHTML = "Thank you! Best decision ever! ✨🍗💐";
+            mainQuestion.style.fontSize = "1.8rem";
+            noBtn.style.display = 'none';
+            yesBtn.style.transform = 'scale(1.2)';
+            
+            for(let i=0; i<60; i++) {
+                setTimeout(() => {
+                    const emoji = document.createElement('div');
+                    emoji.className = 'floating-emoji';
+                    emoji.innerHTML = ['✨', '🙌', '🍗', '💐', '🤝', '🎈'][Math.floor(Math.random() * 6)];
+                    emoji.style.left = Math.random() * 100 + 'vw';
+                    emoji.style.bottom = '-5vh';
+                    document.body.appendChild(emoji);
+                    
+                    setTimeout(() => emoji.remove(), 3000);
+                }, i * 60);
+            }
+        });
+
+        window.addEventListener('resize', () => {
+            if (noBtn.style.display !== 'none') {
+                moveButton();
+            }
+        });
+    </script>
+</body>
+</html>
