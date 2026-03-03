@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>Forgive Me? | Bestie</title>
+    <title>Forgive Me? | Bunty 🐻</title>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
     <style>
@@ -151,6 +151,11 @@
             object-fit: cover;
             border-radius: 10px;
             border: 1px solid #ddd;
+            background: #fff;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 3rem;
         }
 
         .plus-sign {
@@ -257,7 +262,7 @@
     <div class="container" id="container">
         <header>
             <h1>Forgive Me?</h1>
-            <p class="subtitle">Bestie, don't stay mad!</p>
+            <p class="subtitle">Bunty 🐻, don't stay mad!</p>
         </header>
         
         <div class="content">
@@ -276,11 +281,11 @@
                 <div class="comparison-container">
                     <!-- Good Relation: Paalu + Thodu -->
                     <div class="comparison-box good">
-                        <p style="margin-bottom: 10px;">The relation should be like <b>Pallu and Thodu</b></p>
+                        <p style="margin-bottom: 10px;">The relation should be like <b>Paalu and Thodu</b></p>
                         <div class="image-pair">
-                            <img src="image_6ed83e.png" alt="Milk" class="analogy-img">
+                            <img src="https://imgs.search.brave.com/8X-VFLbRyAKeyk-AHXh1--BK4Kn5M4zt2zdGkmxSyPw/rs:fit:860:0:0:0/g:ce/aHR0cHM6Ly9tZWRp/YS5pc3RvY2twaG90/by5jb20vaWQvOTYy/OTIwMzI2L3Bob3Rv/L21pbGstYm9pbGlu/Zy1pbi1hLXBvdC5q/cGc_cz02MTJ4NjEy/Jnc9MCZrPTIwJmM9/SjRGQjR6QXFQd0pO/a1kyLVdYeEpOaEUx/d1ZjbEpIakFKOTRM/aFBxOFhpaz0" alt="Milk" class="analogy-img">
                             <span class="plus-sign">+</span>
-                            <img src="image_6ed7c9.png" alt="Spoon of Curd" class="analogy-img">
+                            <img src="https://imgs.search.brave.com/odkV4CV-D8lgLfQV6kto2vS0clEpoAHaFtivq1P_hJo/rs:fit:860:0:0:0/g:ce/aHR0cHM6Ly9jZG4u/dGFybGFkYWxhbC5j/b20vbWVkaWEvcmVj/aXBlL21ldGhvZC8y/MDI1LzAxLzE2L2xv/dy1mYXQtY3VyZF9k/c2M2MzE2LSgzKS0x/NS0xODU1MjUud2Vi/cD93PTgwMCZmb3Jt/YXQ9d2VicA" alt="Spoon of Curd" class="analogy-img">
                         </div>
                         <p style="font-size: 0.9rem; color: #2a9d8f; font-weight: 600;">(Paalu + Thodu)</p>
                     </div>
@@ -290,9 +295,10 @@
                     <!-- Bad Relation: Paalu + Nimakai -->
                     <div class="comparison-box bad">
                         <div class="image-pair">
-                            <img src="image_6ed83e.png" alt="Milk" class="analogy-img">
+                            <img src="https://imgs.search.brave.com/8X-VFLbRyAKeyk-AHXh1--BK4Kn5M4zt2zdGkmxSyPw/rs:fit:860:0:0:0/g:ce/aHR0cHM6Ly9tZWRp/YS5pc3RvY2twaG90/by5jb20vaWQvOTYy/OTIwMzI2L3Bob3Rv/L21pbGstYm9pbGlu/Zy1pbi1hLXBvdC5q/cGc_cz02MTJ4NjEy/Jnc9MCZrPTIwJmM9/SjRGQjR6QXFQd0pO/a1kyLVdYeEpOaEUx/d1ZjbEpIakFKOTRM/aFBxOFhpaz0" alt="Milk" class="analogy-img">
                             <span class="plus-sign" style="color: #e76f51;">+</span>
-                            <img src="image_6ed464.png" alt="Lemon" class="analogy-img">
+                            <!-- Replaced broken image with Lemon Emoji -->
+                            <div class="analogy-img">🍋</div>
                         </div>
                         <p style="font-size: 0.9rem; color: #e76f51; font-weight: 600;">(Paalu + Nimakai)</p>
                     </div>
@@ -313,7 +319,7 @@
         </div>
 
         <footer>
-            Best friends forever ✨
+            Bunty 🐻 + Me✨
         </footer>
     </div>
 
@@ -353,7 +359,7 @@
         });
 
         yesBtn.addEventListener('click', () => {
-            mainQuestion.innerHTML = "Thank you! Best decision ever! ✨🍗💐";
+            mainQuestion.innerHTML = "Thank you Bunty! Best decision ever! ✨🍗💐";
             mainQuestion.style.fontSize = "1.8rem";
             noBtn.style.display = 'none';
             yesBtn.style.transform = 'scale(1.2)';
@@ -362,7 +368,7 @@
                 setTimeout(() => {
                     const emoji = document.createElement('div');
                     emoji.className = 'floating-emoji';
-                    emoji.innerHTML = ['✨', '🙌', '🍗', '💐', '🤝', '🎈'][Math.floor(Math.random() * 6)];
+                    emoji.innerHTML = ['✨', '🙌', '🍗', '💐', '🤝', '🎈', '🐻'][Math.floor(Math.random() * 7)];
                     emoji.style.left = Math.random() * 100 + 'vw';
                     emoji.style.bottom = '-5vh';
                     document.body.appendChild(emoji);
